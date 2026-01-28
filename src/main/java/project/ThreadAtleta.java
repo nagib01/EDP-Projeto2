@@ -22,9 +22,8 @@ public class ThreadAtleta implements Runnable {
         for (int i = 1; i <= corrida.getNumVoltas(); i++) {
             double tempoVolta = minTempo + (maxTempo - minTempo) * random.nextDouble();
 
-            // Simula o tempo da volta (opcional, para visualização em tempo real)
             try {
-                Thread.sleep((long) (tempoVolta * 100)); // Escala reduzida para não demorar muito
+                Thread.sleep((long) (tempoVolta * 100));
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }

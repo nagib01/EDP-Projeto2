@@ -1,9 +1,9 @@
 package project;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Corrida {
     private final List<Atleta> atletas;
@@ -11,19 +11,22 @@ public class Corrida {
 
     public Corrida(int numVoltas) {
         this.numVoltas = numVoltas;
-        this.atletas = new CopyOnWriteArrayList<>();
+        this.atletas = Collections.synchronizedList(new ArrayList<>());
     }
 
     public void adicionarAtleta(Atleta a) {
         atletas.add(a);
     }
 
-    public void registrarResultado() {
+    public synchronized void registrarResultado() {
         exibirRanking();
     }
 
     public synchronized void exibirRanking() {
-        List<Atleta> ranking = new ArrayList<>(atletas);
+        List<Atleta> ranking;
+        synchronized (atletas) {
+            ranking = new ArrayList<>(atletas);
+        }
         ranking.sort(Comparator.comparingDouble(Atleta::getTempoTotal));
 
         System.out.println("\n--- Ranking Atual ---");
