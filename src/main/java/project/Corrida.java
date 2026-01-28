@@ -1,0 +1,42 @@
+package project;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class Corrida {
+    private final List<Atleta> atletas;
+    private final int numVoltas;
+
+    public Corrida(int numVoltas) {
+        this.numVoltas = numVoltas;
+        this.atletas = new CopyOnWriteArrayList<>();
+    }
+
+    public void adicionarAtleta(Atleta a) {
+        atletas.add(a);
+    }
+
+    public void registrarResultado() {
+        exibirRanking();
+    }
+
+    public synchronized void exibirRanking() {
+        List<Atleta> ranking = new ArrayList<>(atletas);
+        ranking.sort(Comparator.comparingDouble(Atleta::getTempoTotal));
+
+        System.out.println("\n--- Ranking Atual ---");
+        for (int i = 0; i < ranking.size(); i++) {
+            Atleta a = ranking.get(i);
+            int voltas = a.getTemposVoltas().size();
+            double media = voltas > 0 ? a.getTempoTotal() / voltas : 0.0;
+            System.out.printf("%d. %s - Voltas: %d/%d - Tempo Total: %.2f s - Média: %.2f s%n", 
+                (i + 1), a.getNome(), voltas, numVoltas, a.getTempoTotal(), media);
+        }
+    }
+
+    public int getNumVoltas() {
+        return numVoltas;
+    }
+}
