@@ -22,8 +22,11 @@ public class Corrida {
         exibirRanking();
     }
 
-    public synchronized void exibirRanking() {
+    // Removido 'synchronized' da assinatura para evitar bloquear o objeto 'Corrida' inteiro
+   
+    public void exibirRanking() {
         List<Atleta> ranking;
+        // Bloco sincronizado garante atomicidade na cópia da lista (Snapshot)
         synchronized (atletas) {
             ranking = new ArrayList<>(atletas);
         }
